@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Data Survey: Impact of GST on Small Businesses</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #2563eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 28px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .question-group {
+      margin-bottom: 20px;
+    }
+
+    .question-group label.q-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .required {
+      color: #dc2626;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .option-item:hover {
+      background: var(--primary-light);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent);
+    }
+
+    .submit-btn:disabled {
+      background: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 15px;
+      padding: 14px;
+      border-radius: 8px;
+      display: none;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .status-msg.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      display: block;
+    }
+
+    .status-msg.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      display: block;
+    }
+
+    /* Researcher Dashboard Styles */
+    .hidden {
+      display: none;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--primary-light);
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      font-size: 1.6rem;
+      color: var(--primary);
+    }
+
+    .stat-box p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .secondary-btn {
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Academic Data Survey: Impact of GST on Non-Professional Small Businesses</h1>
+    <p>B.Com (Hons.) Research Study | All responses are confidential and used strictly for academic analysis.</p>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" id="tabSurveyBtn" onclick="switchTab('survey')">Survey Questionnaire</button>
+    <button class="tab-btn" id="tabResearcherBtn" onclick="switchTab('researcher')">Researcher Access (Dashboard)</button>
+  </div>
+
+  <!-- SURVEY FORM SECTION -->
+  <div id="surveySection">
+    <form id="gstSurveyForm">
+      <!-- SECTION A -->
+      <div class="card">
+        <div class="section-title">Section A: Business Profile</div>
+
+        <div class="question-group">
+          <label class="q-label">1. Business / Respondent Name (Optional)</label>
+          <input type="text" name="q1_business_name" placeholder="Enter business or respondent name" />
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">2. Type of Non-Professional Business <span class="required">*</span></label>
+          <select name="q2_business_type" required>
+            <option value="">-- Select Option --</option>
+            <option value="Retail Shop / Kirana">Retail Shop / Kirana Store</option>
+            <option value="Wholesale Trading">Wholesale Trading</option>
+            <option value="Small Manufacturing / Workshop">Small Manufacturing / Workshop</option>
+            <option value="Food / Eatery / Cafe">Food / Eatery / Small Restaurant</option>
+            <option value="Local Service Provider">Local Service Provider (Repair, Salon, Tailoring, etc.)</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">3. Years in Operation <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q3_years" value="Less than 2 years" required /> Less than 2 years</label>
+            <label class="option-item"><input type="radio" name="q3_years" value="2 to 5 years" /> 2 to 5 years</label>
+            <label class="option-item"><input type="radio" name="q3_years" value="5 to 10 years" /> 5 to 10 years</label>
+            <label class="option-item"><input type="radio" name="q3_years" value="More than 10 years" /> More than 10 years</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">4. Annual Business Turnover <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q4_turnover" value="Below Rs. 20 Lakhs" required /> Below ₹20 Lakhs</label>
+            <label class="option-item"><input type="radio" name="q4_turnover" value="Rs. 20 Lakhs - Rs. 40 Lakhs" /> ₹20 Lakhs – ₹40 Lakhs</label>
+            <label class="option-item"><input type="radio" name="q4_turnover" value="Rs. 40 Lakhs - Rs. 1.5 Crore" /> ₹40 Lakhs – ₹1.5 Crore</label>
+            <label class="option-item"><input type="radio" name="q4_turnover" value="Above Rs. 1.5 Crore" /> Above ₹1.5 Crore</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">5. GST Registration Category <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q5_gst_status" value="Regular Scheme" required /> Regular GST Scheme</label>
+            <label class="option-item"><input type="radio" name="q5_gst_status" value="Composition Scheme" /> Composition Scheme</label>
+            <label class="option-item"><input type="radio" name="q5_gst_status" value="Unregistered (Below Threshold)" /> Unregistered (Below Threshold)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION B -->
+      <div class="card">
+        <div class="section-title">Section B: Compliance & Filing Experience</div>
+
+        <div class="question-group">
+          <label class="q-label">6. Who manages your GST return filing and accounting? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q6_filing_handler" value="Self / Family Member" required /> Self / Family Member</label>
+            <label class="option-item"><input type="radio" name="q6_filing_handler" value="External CA / Tax Practitioner" /> External CA / Tax Practitioner</label>
+            <label class="option-item"><input type="radio" name="q6_filing_handler" value="Part-time Accountant" /> Part-time Accountant</label>
+            <label class="option-item"><input type="radio" name="q6_filing_handler" value="Not Applicable" /> Not Applicable</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">7. How easy is it to understand GST rules and tax slabs? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q7_understanding" value="Very Easy" required /> Very Easy</label>
+            <label class="option-item"><input type="radio" name="q7_understanding" value="Moderate" /> Moderate</label>
+            <label class="option-item"><input type="radio" name="q7_understanding" value="Difficult" /> Difficult</label>
+            <label class="option-item"><input type="radio" name="q7_understanding" value="Very Difficult" /> Very Difficult</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">8. How often do you face technical glitches on the GST portal? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q8_portal_glitches" value="Frequently" required /> Frequently</label>
+            <label class="option-item"><input type="radio" name="q8_portal_glitches" value="Occasionally" /> Occasionally</label>
+            <label class="option-item"><input type="radio" name="q8_portal_glitches" value="Rarely" /> Rarely</label>
+            <label class="option-item"><input type="radio" name="q8_portal_glitches" value="Never" /> Never</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">9. Has GST increased the time spent on paperwork and record-keeping? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q9_paperwork_time" value="Significantly Increased" required /> Significantly Increased</label>
+            <label class="option-item"><input type="radio" name="q9_paperwork_time" value="Slightly Increased" /> Slightly Increased</label>
+            <label class="option-item"><input type="radio" name="q9_paperwork_time" value="No Change" /> No Change</label>
+            <label class="option-item"><input type="radio" name="q9_paperwork_time" value="Decreased" /> Decreased</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C -->
+      <div class="card">
+        <div class="section-title">Section C: Financial & Operational Impact</div>
+
+        <div class="question-group">
+          <label class="q-label">10. How has GST affected your accounting and compliance expenses? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q10_compliance_cost" value="Increased Significantly" required /> Increased Significantly</label>
+            <label class="option-item"><input type="radio" name="q10_compliance_cost" value="Increased Moderately" /> Increased Moderately</label>
+            <label class="option-item"><input type="radio" name="q10_compliance_cost" value="Remained Same" /> Remained Same</label>
+            <label class="option-item"><input type="radio" name="q10_compliance_cost" value="Decreased" /> Decreased</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">11. What is the impact of GST on your working capital / cash flow? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q11_cash_flow" value="Blocked Working Capital" required /> Blocked Working Capital (Delayed refunds/ITC)</label>
+            <label class="option-item"><input type="radio" name="q11_cash_flow" value="Neutral Impact" /> Neutral Impact</label>
+            <label class="option-item"><input type="radio" name="q11_cash_flow" value="Improved Cash Flow" /> Improved Cash Flow</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">12. How smooth is your experience claiming Input Tax Credit (ITC)? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q12_itc_experience" value="Smooth" required /> Smooth</label>
+            <label class="option-item"><input type="radio" name="q12_itc_experience" value="Faced Mismatch Issues" /> Faced Supplier Mismatch Issues</label>
+            <label class="option-item"><input type="radio" name="q12_itc_experience" value="Not Eligible / Composition" /> Not Eligible (Composition / Unregistered)</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">13. Did GST force you to revise the selling prices of your goods/services? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q13_pricing_impact" value="Prices Increased" required /> Yes, Prices Increased</label>
+            <label class="option-item"><input type="radio" name="q13_pricing_impact" value="Prices Decreased" /> Yes, Prices Decreased</label>
+            <label class="option-item"><input type="radio" name="q13_pricing_impact" value="No Price Change" /> No Change in Prices</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">14. Have you adopted digital billing / accounting software due to GST? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q14_digital_adoption" value="Yes, Fully Digital" required /> Yes, Fully Digital</label>
+            <label class="option-item"><input type="radio" name="q14_digital_adoption" value="Partially Digital" /> Partially Digital</label>
+            <label class="option-item"><input type="radio" name="q14_digital_adoption" value="Still Manual" /> Still Manual</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION D -->
+      <div class="card">
+        <div class="section-title">Section D: Business Growth & Overall Perception</div>
+
+        <div class="question-group">
+          <label class="q-label">15. How has GST impacted your customer demand and sales volume? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q15_sales_impact" value="Sales Increased" required /> Sales Increased</label>
+            <label class="option-item"><input type="radio" name="q15_sales_impact" value="No Major Change" /> No Major Change</label>
+            <label class="option-item"><input type="radio" name="q15_sales_impact" value="Sales Decreased" /> Sales Decreased</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">16. Has GST helped in expanding your business across state borders or to formal buyers? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q16_expansion" value="Yes" required /> Yes</label>
+            <label class="option-item"><input type="radio" name="q16_expansion" value="No" /> No</label>
+            <label class="option-item"><input type="radio" name="q16_expansion" value="Not Applicable (Local Only)" /> Not Applicable (Local Market Only)</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">17. Overall, how satisfied are you with the GST system for small businesses? <span class="required">*</span></label>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q17_satisfaction" value="Satisfied" required /> Satisfied</label>
+            <label class="option-item"><input type="radio" name="q17_satisfaction" value="Neutral" /> Neutral</label>
+            <label class="option-item"><input type="radio" name="q17_satisfaction" value="Dissatisfied" /> Dissatisfied</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label class="q-label">18. Any key suggestion to make GST simpler for small businesses? (Optional)</label>
+          <textarea name="q18_suggestions" rows="3" placeholder="Write your feedback or suggestions here..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Survey Response</button>
+        <div id="formStatus" class="status-msg"></div>
+      </div>
+    </form>
+  </div>
+
+  <!-- RESEARCHER ACCESS DASHBOARD SECTION -->
+  <div id="researcherSection" class="hidden">
+    <div class="card" id="loginCard">
+      <div class="section-title">Researcher Access Verification</div>
+      <p style="margin-bottom: 12px; color: var(--muted);">Enter the researcher passcode to view all centralized survey responses from Google Sheets.</p>
+      <div class="action-row">
+        <input type="password" id="researcherPasscode" placeholder="Enter Passcode (Default: RESEARCH2026)" style="max-width: 300px;" />
+        <button class="secondary-btn" onclick="verifyResearcher()">Unlock Dashboard</button>
+      </div>
+      <p id="loginError" style="color: #dc2626; font-size: 0.9rem; display: none;">Incorrect passcode. Please try again.</p>
+    </div>
+
+    <div class="card hidden" id="dashboardContent">
+      <div class="section-title">Aggregated Survey Responses (Live from Google Sheet)</div>
+      
+      <div class="action-row">
+        <button class="secondary-btn" onclick="fetchAllResponses()">Refresh Live Data</button>
+        <button class="secondary-btn" style="background: #16a34a;" onclick="exportTableToCSV()">Download CSV</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <h3 id="totalResponsesCount">0</h3>
+          <p>Total Submissions</p>
+        </div>
+        <div class="stat-box">
+          <h3 id="registeredCount">0</h3>
+          <p>GST Registered</p>
+        </div>
+        <div class="stat-box">
+          <h3 id="costIncreaseCount">0</h3>
+          <p>Reported Higher Cost</p>
+        </div>
+      </div>
+
+      <p id="loadingDataText" style="color: var(--primary); font-weight: 600;">Loading centralized data...</p>
+
+      <div class="table-wrapper">
+        <table id="responsesTable">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Q1. Name</th>
+              <th>Q2. Business Type</th>
+              <th>Q3. Years</th>
+              <th>Q4. Turnover</th>
+              <th>Q5. GST Status</th>
+              <th>Q6. Handler</th>
+              <th>Q7. Understanding</th>
+              <th>Q8. Glitches</th>
+              <th>Q9. Paperwork</th>
+              <th>Q10. Cost</th>
+              <th>Q11. Cash Flow</th>
+              <th>Q12. ITC</th>
+              <th>Q13. Pricing</th>
+              <th>Q14. Digital</th>
+              <th>Q15. Sales</th>
+              <th>Q16. Expansion</th>
+              <th>Q17. Satisfaction</th>
+              <th>Q18. Suggestions</th>
+            </tr>
+          </thead>
+          <tbody id="responsesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // REPLACE THE URL BELOW WITH YOUR GOOGLE APPS SCRIPT WEB APP URL
+  // =========================================================================
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwpSCSIayj3Ki9dzUKj_mc7f2N4O08oatUU9AwVu6K94rA3Ni7ra9lqd35ll5fTWXz7/exec";
+  const RESEARCHER_PASSCODE = "RESEARCH2026";
+
+  let cachedResponses = [];
+
+  function switchTab(tab) {
+    const surveySec = document.getElementById("surveySection");
+    const researcherSec = document.getElementById("researcherSection");
+    const tabSurveyBtn = document.getElementById("tabSurveyBtn");
+    const tabResearcherBtn = document.getElementById("tabResearcherBtn");
+
+    if (tab === "survey") {
+      surveySec.classList.remove("hidden");
+      researcherSec.classList.add("hidden");
+      tabSurveyBtn.classList.add("active");
+      tabResearcherBtn.classList.remove("active");
+    } else {
+      surveySec.classList.add("hidden");
+      researcherSec.classList.remove("hidden");
+      tabSurveyBtn.classList.remove("active");
+      tabResearcherBtn.classList.add("active");
+    }
+  }
+
+  // Handle Survey Form Submission
+  document.getElementById("gstSurveyForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const submitBtn = document.getElementById("submitBtn");
+    const statusDiv = document.getElementById("formStatus");
+
+    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "https://script.google.com/macros/s/AKfycbwpSCSIayj3Ki9dzUKj_mc7f2N4O08oatUU9AwVu6K94rA3Ni7ra9lqd35ll5fTWXz7/exec") {
+      statusDiv.className = "status-msg error";
+      statusDiv.textContent = "Error: Google Script URL is not configured in the HTML code.";
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting Response...";
+    statusDiv.className = "status-msg";
+    statusDiv.style.display = "none";
+
+    const formData = new FormData(this);
+    const payload = {};
+    formData.forEach((value, key) => {
+      payload[key] = value;
+    });
+
+    try {
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+      if (result.status === "success") {
+        statusDiv.className = "status-msg success";
+        statusDiv.textContent = "Thank you! Your response has been recorded in the central database.";
+        this.reset();
+      } else {
+        throw new Error(result.message || "Submission failed");
+      }
+    } catch (error) {
+      statusDiv.className = "status-msg error";
+      statusDiv.textContent = "Submission failed. Please check your internet connection or Script URL.";
+      console.error(error);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Survey Response";
+    }
+  });
+
+  // Researcher Login Verification
+  function verifyResearcher() {
+    const input = document.getElementById("researcherPasscode").value.trim();
+    const errorMsg = document.getElementById("loginError");
+
+    if (input === RESEARCHER_PASSCODE) {
+      errorMsg.style.display = "none";
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("dashboardContent").classList.remove("hidden");
+      fetchAllResponses();
+    } else {
+      errorMsg.style.display = "block";
+    }
+  }
+
+  // Fetch All Aggregated Responses from Google Sheets
+  async function fetchAllResponses() {
+    const loadingText = document.getElementById("loadingDataText");
+    const tbody = document.getElementById("responsesTableBody");
+    loadingText.style.display = "block";
+    loadingText.textContent = "Fetching all responses from Google Sheet...";
+    tbody.innerHTML = "";
+
+    try {
+      const response = await fetch(GOOGLE_SCRIPT_URL);
+      const data = await response.json();
+
+      if (data.status === "success" && Array.isArray(data.records)) {
+        cachedResponses = data.records;
+        renderDashboard(cachedResponses);
+        loadingText.style.display = "none";
+      } else {
+        loadingText.textContent = "No records found or unable to read Google Sheet.";
+      }
+    } catch (error) {
+      loadingText.textContent = "Error loading data. Ensure Google Apps Script is deployed with 'Anyone' access.";
+      console.error(error);
+    }
+  }
+
+  function renderDashboard(records) {
+    const tbody = document.getElementById("responsesTableBody");
+    tbody.innerHTML = "";
+
+    document.getElementById("totalResponsesCount").textContent = records.length;
+
+    let registered = 0;
+    let costIncreased = 0;
+
+    records.forEach((row) => {
+      if (row.q5_gst_status && row.q5_gst_status !== "Unregistered (Below Threshold)") {
+        registered++;
+      }
+      if (row.q10_compliance_cost && row.q10_compliance_cost.includes("Increased")) {
+        costIncreased++;
+      }
+
+      const tr = document.createElement("tr");
+      const fields = [
+        "timestamp", "q1_business_name", "q2_business_type", "q3_years",
+        "q4_turnover", "q5_gst_status", "q6_filing_handler", "q7_understanding",
+        "q8_portal_glitches", "q9_paperwork_time", "q10_compliance_cost",
+        "q11_cash_flow", "q12_itc_experience", "q13_pricing_impact",
+        "q14_digital_adoption", "q15_sales_impact", "q16_expansion",
+        "q17_satisfaction", "q18_suggestions"
+      ];
+
+      fields.forEach((field) => {
+        const td = document.createElement("td");
+        td.textContent = row[field] || "-";
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById("registeredCount").textContent = registered;
+    document.getElementById("costIncreaseCount").textContent = costIncreased;
+  }
+
+  function exportTableToCSV() {
+    if (!cachedResponses.length) return alert("No data to export.");
+    const headers = Object.keys(cachedResponses[0]);
+    const csvRows = [headers.join(",")];
+
+    cachedResponses.forEach(row => {
+      const values = headers.map(h => `"${String(row[h] || "").replace(/"/g, '""')}"`);
+      csvRows.push(values.join(","));
+    });
+
+    const blob = new Blob([csvRows.join("\n")], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "GST_Survey_Aggregated_Data.csv";
+    a.click();
+  }
+</script>
+</body>
+</html>
